@@ -1,0 +1,37 @@
+# Core + Web 控制台一体部署（基于 1Panel 编排改写）
+# 镜像说明: https://hub.docker.com/r/majosissi/easytier
+services:
+  easytier:
+    image: majosissi/easytier:latest
+    container_name: easytier
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    network_mode: host
+    environment:
+      - TZ=Asia/Shanghai
+      # 是否启用 Web 管理界面
+      - WEB_ENABLE=true
+      # 是否允许注册新用户（内置用户: admin, 密码: admin）
+      - WEB_ENABLE_REGISTRATION=false
+      # Web 管理用户名
+      - WEB_USERNAME=admin
+      # 主机物理 IP（改成板子的内网 IP）
+      - WEB_DEFAULT_API_HOST=http://192.168.100.164:11211
+      # Web 访问端口
+      - WEB_PORT=11211
+      # Web 管理服务 (RPC) 监听端口
+      - WEB_SERVER_PORT=22020
+      # 配置服务器协议 [ udp | tcp | ws ]
+      - WEB_SERVER_PROTOCOL=udp
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs

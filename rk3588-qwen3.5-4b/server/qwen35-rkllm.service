@@ -1,0 +1,18 @@
+[Unit]
+Description=Qwen3.5-4B RKLLM backend on RK3588 NPU (w8a8, 16K context)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/mist/rk3588-qwen3.5-4b/server
+ExecStart=/usr/bin/python3 flask_server.py --rkllm_model_path /home/mist/rk3588-qwen3.5-4b/model/Qwen3.5-4B-w8a8-rk3588-16k.rkllm --target_platform rk3588
+Environment=RKLLM_MAX_CONTEXT=16384
+# 服务以 root 运行，flask_server 里的 sudo 定频脚本可直接执行
+Environment=RKLLM_FIX_FREQ=1
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+MemoryMax=8G
+
+[Install]
+WantedBy=multi-user.target

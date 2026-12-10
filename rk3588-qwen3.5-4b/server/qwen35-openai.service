@@ -1,0 +1,22 @@
+[Unit]
+Description=OpenAI-compatible facade for Qwen3.5-4B RKLLM
+After=qwen35-rkllm.service network-online.target
+Wants=qwen35-rkllm.service
+
+[Service]
+Type=simple
+# wait until the backend model has loaded and is listening on 8080
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 80); do (echo > /dev/tcp/127.0.0.1/8080) 2>/dev/null && exit 0; sleep 1; done; exit 1'
+Environment=RKLLM_BACKEND=http://127.0.0.1:8080/rkllm_chat
+Environment=LISTEN_HOST=0.0.0.0
+Environment=LISTEN_PORT=8090
+Environment=MODEL_NAME=qwen3.5-4b
+Environment=MAX_PROMPT_TOKENS=18000
+Environment=QUEUE_TIMEOUT=600
+ExecStart=/usr/bin/python3 /opt/AiModel/rkllm/rkllm-openai.py
+Restart=on-failure
+RestartSec=3
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
