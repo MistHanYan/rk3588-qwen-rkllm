@@ -1,19 +1,24 @@
-# RK3588 上的 Qwen 4B 模型（RKLLM / NPU）
+# RK3588 上的 Qwen 模型（RKLLM / NPU）
 
-把 Qwen3.5-4B 与 Qwen3.8-4B 转换、部署到 RK3588 NPU 的完整工作目录：转换脚本、板端 demo、OpenAI 兼容服务、基准测试与实测数据。
+把 Qwen3.5-4B、Qwen3.8-4B 与 Huihui-Qwen3-8B-abliterated-v2 转换、部署到 RK3588 NPU 的完整工作目录：转换脚本、板端 demo、OpenAI 兼容服务、基准测试与实测数据。
 
-两个子项目的细节分别见各自的 README：
+三个子项目的细节分别见各自的 README：
 
 | 目录 | 内容 | 状态 |
 |---|---|---|
 | [`rk3588-qwen3.5-4b/`](rk3588-qwen3.5-4b/README.md) | Qwen3.5-4B → RKLLM w8a8 16K，板端服务与实测 | 已转换并部署，**模型文件未随仓库提供**（仅在板子 `/home/mist/rk3588-qwen3.5-4b`） |
 | [`rk3588-qwen3.8-4b/`](rk3588-qwen3.8-4b/README.md) | Qwen3.8-4B → RKLLM w8a8 16K，板端服务与实测 | 已转换，模型随 [Release](../../releases) 分片发布 |
+| [`rk3588-qwen3-8b-abliterated/`](rk3588-qwen3-8b-abliterated/README.md) | Huihui-Qwen3-8B-abliterated-v2 → RKLLM w8a8 4K，NAS 部署脚本与限制记录 | 已转换，模型随 [Release](../../releases) 分片发布 |
 
 根目录其余脚本是转换/下载辅助脚本（`dl_qwen35.sh`、`extract_text*.py`），以及板子旁路网络调试用的 EasyTier 编排和哈希重置脚本。
 
-## 模型下载（Qwen3.8-4B w8a8 / 16K）
+## 模型下载
 
-GitHub Release 单文件上限 2 GiB，5.20 GiB 的 `.rkllm` 被切成 3 个分片，放在
+两个模型都按 <2 GiB 分片发布，各自带 `join.sh` 和 `SHA256SUMS`。
+
+### Qwen3.8-4B w8a8 / 16K
+
+5.20 GiB 的 `.rkllm` 被切成 3 个分片，放在
 [Releases](../../releases) 里，同时提供 `SHA256SUMS` 和 `join.sh`：
 
 ```bash
@@ -26,6 +31,20 @@ sh join.sh
 
 ```
 e52818a740adb80f894316222b19a2c3d39b4460bba42a44047219f72b65ed7d  Qwen3.8-4B-w8a8-rk3588-16k.rkllm
+```
+
+### Huihui-Qwen3-8B-abliterated-v2 w8a8 / 4K
+
+8.86 GB，切成 5 个分片（tag `qwen3-8b-abliterated-w8a8-rk3588-4k`）：
+
+```bash
+sh join.sh   # 产出 Huihui-Qwen3-8B-abliterated-v2_W8A8_RK3588.rkllm 并校验
+```
+
+成品校验值：
+
+```
+fa648bf52e180d6f076192f5c11a12697dcd2af69b2311905e3fdd207c1757d6  Huihui-Qwen3-8B-abliterated-v2_W8A8_RK3588.rkllm
 ```
 
 ## 板端快速开始

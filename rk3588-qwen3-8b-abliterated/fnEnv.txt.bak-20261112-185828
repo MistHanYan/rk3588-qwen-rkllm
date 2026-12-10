@@ -1,0 +1,6 @@
+verbosity=8
+bootlogo=false
+console=both
+fdtfile=rockchip/rk3588-bdy-g98.dtb
+earlycon=on
+kernelfile=vmlinuz-6.18.18.c1202-trim

@@ -1,5 +1,9 @@
 # 大文件不进 git：模型走 GitHub Release 分片，打包文件留在本地
 *.zip
+*.zip.part
 *.rkllm
 rk3588-qwen3.8-4b/model/
+rk3588-qwen3-8b-abliterated/model/
+rk3588-qwen3-8b-abliterated/venv/
 _release/
+__pycache__/
