@@ -19,6 +19,9 @@ rk3588-qwen3.8-4b/
 └── README.md
 ```
 
+> 模型文件不进 git：私有仓库的 Release `qwen3.8-4b-w8a8-rk3588-16k` 提供 3 个 <2 GiB 分片、
+> `SHA256SUMS` 与 `join.sh`。全部下载后执行 `sh join.sh` 合并并校验，产出的文件名与上表一致。
+
 ## 转换参数
 
 | 项 | 值 |

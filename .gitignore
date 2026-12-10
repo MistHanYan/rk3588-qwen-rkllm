@@ -2,3 +2,4 @@
 *.zip
 *.rkllm
 rk3588-qwen3.8-4b/model/
+_release/
